@@ -1,0 +1,81 @@
+{
+  "data_source": "SYNTHETIC data from src.data.generate_synthetic (seed=42)",
+  "n_rows": 4000,
+  "target": "log(price_million_toman), metrics reported on price scale",
+  "price_million_toman_summary": {
+    "mean": 13028.3,
+    "50%": 9391.0,
+    "min": 784.0,
+    "max": 81964.0
+  },
+  "models": {
+    "ridge": {
+      "rmse_million_toman": 4979.4,
+      "mae_million_toman": 2470.8,
+      "mape_pct": 18.21,
+      "r2": 0.7962,
+      "r2_log_price": 0.9206
+    },
+    "random_forest": {
+      "rmse_million_toman": 3650.7,
+      "mae_million_toman": 2199.9,
+      "mape_pct": 16.36,
+      "r2": 0.8904,
+      "r2_log_price": 0.9381
+    },
+    "hist_gradient_boosting": {
+      "rmse_million_toman": 3514.5,
+      "mae_million_toman": 2100.2,
+      "mape_pct": 15.78,
+      "r2": 0.8985,
+      "r2_log_price": 0.9424
+    }
+  },
+  "best_model_by_mape": "hist_gradient_boosting",
+  "permutation_importance": {
+    "model": "hist_gradient_boosting",
+    "scoring": "increase in log-price RMSE when shuffled",
+    "features": [
+      {
+        "feature": "tier",
+        "importance": 0.5755
+      },
+      {
+        "feature": "area_m2",
+        "importance": 0.4319
+      },
+      {
+        "feature": "building_age_years",
+        "importance": 0.0416
+      },
+      {
+        "feature": "elevator",
+        "importance": 0.0249
+      },
+      {
+        "feature": "district",
+        "importance": 0.0224
+      },
+      {
+        "feature": "floor",
+        "importance": 0.0069
+      },
+      {
+        "feature": "parking",
+        "importance": 0.0014
+      },
+      {
+        "feature": "area_per_room",
+        "importance": 0.0002
+      },
+      {
+        "feature": "storage",
+        "importance": -0.0001
+      },
+      {
+        "feature": "rooms",
+        "importance": -0.0003
+      }
+    ]
+  }
+}
